@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SynergyNote.Pages.AddNote.AddNotePage">
+
+    <VerticalStackLayout  Padding="30,0" Spacing="25">
+        <Grid ColumnDefinitions="*,*,*">
+            <Button Text="Подтвердить" HorizontalOptions="Start" Grid.Column="0" Command="{Binding ConfirmCommand}"/>
+            <Button x:Name="DeleteButton" Text="Удалить" HorizontalOptions="Start" Grid.Column="1" Command="{Binding DeleteCommand}" IsVisible="{Binding IsDeleteEnabled}" IsEnabled="{Binding IsDeleteEnabled}"/>
+            <Button Text="Назад" HorizontalOptions="End" Grid.Column="2" Command="{Binding NavigateBackCommand}"/>
+        </Grid>
+        <ScrollView>
+            <VerticalStackLayout>
+                <Label Text="Добавление заметки" HorizontalOptions="Center"/>
+                <Label Text="Тип события"/>
+                <Picker x:Name="EventTypePicker" ItemsSource="{Binding EventTypes}" SelectedItem="{Binding SelectedEventType}" HorizontalOptions="Start"></Picker>
+                <Label Text="Заголовок"/>
+                <Entry x:Name="TitleEntry" Text="{Binding Title}" HorizontalOptions="Fill"  Keyboard="Text"/>
+                <Label Text="Дата проведения"/>
+                <DatePicker Date="{Binding SelectedDate}" MinimumDate="01/01/2020" MaximumDate="12/31/2099" HorizontalOptions="Start" MinimumWidthRequest="300"/>
+                <Label Text="Время проведения"/>
+                <TimePicker Time="{Binding SelectedTime}" Format="HH:mm" HorizontalOptions="Start" MinimumWidthRequest="300"/>
+                <Label Text="Содержание"/>
+                <Editor x:Name="ContentEditor" Text="{Binding Content}" Keyboard="Text" HeightRequest="300"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+
+</ContentPage>

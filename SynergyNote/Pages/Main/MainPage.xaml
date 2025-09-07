@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+              xmlns:model="clr-namespace:SynergyNote.Models"
+             x:Class="SynergyNote.Pages.Main.MainPage">
+
+    <VerticalStackLayout
+        Padding="30,0"
+        Spacing="25">
+        <Grid ColumnDefinitions="*,*">
+            <Button Text="Новая" HorizontalOptions="Start" Grid.Column="0" Command="{Binding NavigateToAddNoteCommand}"/>
+        </Grid>
+        <toolkit:Expander>
+            <toolkit:Expander.Header>
+                <Button Text="Фильтры" HorizontalOptions="Fill"/>
+            </toolkit:Expander.Header>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="*,*,*,*">
+                <Label Grid.Row="0" Grid.Column="0" Text="Тип события"/>
+                <Picker x:Name="EventTypePicker" Grid.Row="0" Grid.Column="1" ItemsSource="{Binding EventTypes}"
+                SelectedItem="{Binding FilterEventType}" HorizontalOptions="Fill"></Picker>
+                <Label Grid.Row="1" Grid.Column="0" Text="Не ранее"/>
+                <HorizontalStackLayout Grid.Row="1" Grid.Column="1">
+                    <CheckBox IsChecked="{Binding HasStartDate}" />
+                    <DatePicker x:Name="DatePickerStart" Date="{Binding StartDate}" IsEnabled="{Binding HasStartDate}" IsVisible="{Binding HasStartDate}"/>
+                </HorizontalStackLayout>
+                <Label Grid.Row="2" Grid.Column="0" Text="Не позже"/>
+                <HorizontalStackLayout Grid.Row="2" Grid.Column="1">
+                    <CheckBox IsChecked="{Binding HasEndDate}" />
+                    <DatePicker x:Name="DatePickerEnd" Date="{Binding EndDate}" IsEnabled="{Binding HasEndDate}" IsVisible="{Binding HasEndDate}"/>
+                </HorizontalStackLayout>
+                <Label Grid.Row="3" Grid.Column="0" Text="Содержит:"/>
+                <Entry Grid.Row="3" Grid.Column="1" Text="{Binding TextFilter}"/>
+            </Grid>
+        </toolkit:Expander>
+        <ScrollView>
+            <CollectionView x:Name="NotesView" ItemsSource="{Binding Notes}" SelectionMode="Single"  Margin="10">
+
+                <!-- Заголовок таблицы -->
+                <CollectionView.Header>
+                    <Grid BackgroundColor="#f0f0f0" Padding="12" ColumnDefinitions="2*,3*,2*" ColumnSpacing="5">
+                        <Label Text="Тип события" FontAttributes="Bold" FontSize="14"/>
+                        <Label Text="Заголовок" Grid.Column="1" FontAttributes="Bold" FontSize="14"/>
+                        <Label Text="Время события" Grid.Column="2" FontAttributes="Bold" FontSize="14"/>
+                    </Grid>
+                </CollectionView.Header>
+                <!-- Шаблон элемента -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Note">
+                        <Grid Padding="12" ColumnDefinitions="2*,3*,2*" ColumnSpacing="5"
+          BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a1a}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer 
+                        Tapped="TapGestureRecognizer_Tapped"
+                        />
+
+                            </Grid.GestureRecognizers>
+                            <!-- Тип события -->
+                            <Label Text="{Binding EventType}" VerticalOptions="Center" LineBreakMode="TailTruncation"/>
+
+                            <!-- Заголовок -->
+                            <Label Text="{Binding Title}" Grid.Column="1" VerticalOptions="Center" LineBreakMode="TailTruncation"
+                       FontAttributes="Bold"/>
+
+                            <!-- Время события -->
+                            <Label Text="{Binding EventTime, StringFormat='{0:dd.MM.yyyy HH:mm}'}" Grid.Column="2"
+               VerticalOptions="Center" FontSize="12" TextColor="{AppThemeBinding Light=#666666, Dark=#aaaaaa}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+
+            </CollectionView>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>
